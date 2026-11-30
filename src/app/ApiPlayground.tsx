@@ -233,11 +233,14 @@ export default function ApiPlayground() {
                 <label className={styles.field}>
                   <span>Canadian phone *</span>
                   <input
+                    autoComplete="tel"
                     onChange={(event) => setLead({ ...lead, phone: event.target.value })}
                     placeholder="416-555-1234"
                     required
+                    type="tel"
                     value={lead.phone}
                   />
+                  <small>Enter a full Canadian number, for example 416-555-1234 or +1 416 555 1234.</small>
                 </label>
                 <label className={styles.field}>
                   <span>Email</span>
