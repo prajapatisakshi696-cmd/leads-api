@@ -1,5 +1,5 @@
 -- Leads API schema
--- Run in Supabase: SQL Editor -> New query -> paste -> Run
+-- Apply this migration in the Supabase SQL Editor.
 
 create extension if not exists "pgcrypto";
 

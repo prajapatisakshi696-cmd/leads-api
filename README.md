@@ -6,7 +6,7 @@ A small authenticated REST API for a Greater Toronto Area real estate team to ca
 
 1. Install dependencies with `npm ci`.
 2. Copy `.env.example` to `.env.local` and set the three environment variables below using your own Supabase project and API key.
-3. Ensure the existing SQL schema has been applied to that Supabase project.
+3. Apply `supabase/migrations/001_create_leads.sql` to that Supabase project.
 4. Start the server with `npm run dev`. Run the test suite with `npm test`.
 
 Environment variable names: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `API_KEY`.
