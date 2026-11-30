@@ -29,7 +29,12 @@ export const createLeadSchema = z.object({
       }
     }),
   email: z.preprocess(
-    (value) => (typeof value === "string" ? value.trim().toLowerCase() || undefined : value),
+    (value) =>
+      value === null
+        ? undefined
+        : typeof value === "string"
+          ? value.trim().toLowerCase() || undefined
+          : value,
     z.email("Enter a valid email address.").optional(),
   ),
   source: z.enum(LEAD_SOURCES, "Choose a valid lead source."),

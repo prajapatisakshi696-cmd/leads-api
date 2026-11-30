@@ -23,7 +23,7 @@ export function errorResponse(error: unknown): Response {
         error: {
           code: error.code,
           message: error.message,
-          ...(error.details ? { details: error.details } : {}),
+          details: error.details ?? [],
           ...(error.existingId ? { existing_id: error.existingId } : {}),
         },
       },
@@ -37,6 +37,7 @@ export function errorResponse(error: unknown): Response {
       error: {
         code: "INTERNAL_SERVER_ERROR",
         message: "An unexpected error occurred.",
+        details: [],
       },
     },
     { status: 500 },
