@@ -9,6 +9,8 @@ A small authenticated REST API for a Greater Toronto Area real estate team to ca
 3. Apply `supabase/migrations/001_create_leads.sql` to that Supabase project.
 4. Start the server with `npm run dev`. Run the test suite with `npm test`.
 
+The home page includes an API playground. Select an endpoint, enter your API key, and submit a request to try it from the browser. The key stays in page memory and is sent only to this API; do not use a production key on a shared computer.
+
 Environment variable names: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `API_KEY`.
 
 Send `x-api-key: <your API_KEY>` with every request. Never expose the service-role key to a client.

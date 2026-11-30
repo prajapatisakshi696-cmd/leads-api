@@ -1,32 +1,6 @@
 import Link from "next/link";
+import ApiPlayground from "./ApiPlayground";
 import styles from "./page.module.css";
-
-const endpoints = [
-  {
-    method: "POST",
-    path: "/api/leads",
-    title: "Create a lead",
-    description: "Capture a new enquiry with a normalized Canadian phone number.",
-  },
-  {
-    method: "GET",
-    path: "/api/leads",
-    title: "List leads",
-    description: "Browse leads by status or source with cursor-based pagination.",
-  },
-  {
-    method: "GET",
-    path: "/api/leads/:id",
-    title: "Get a lead",
-    description: "View lead details and its notes, oldest first.",
-  },
-  {
-    method: "PATCH",
-    path: "/api/leads/:id",
-    title: "Update a lead",
-    description: "Move through valid statuses and append follow-up notes.",
-  },
-];
 
 export default function Home() {
   return (
@@ -96,27 +70,7 @@ export default function Home() {
               <p className={styles.basePath}>Base path <code>/api</code></p>
             </div>
 
-            <div className={styles.endpointGrid}>
-              {endpoints.map((endpoint) => (
-                <article className={styles.endpointCard} key={`${endpoint.method}-${endpoint.path}`}>
-                  <div className={styles.endpointTop}>
-                    <span
-                      className={`${styles.method} ${
-                        endpoint.method === "GET" ? styles.getMethod : styles.writeMethod
-                      }`}
-                    >
-                      {endpoint.method}
-                    </span>
-                    <code className={styles.path}>{endpoint.path}</code>
-                  </div>
-                  <h3>{endpoint.title}</h3>
-                  <p>{endpoint.description}</p>
-                  <span className={styles.authTag}>
-                    <span aria-hidden="true" /> API key required
-                  </span>
-                </article>
-              ))}
-            </div>
+            <ApiPlayground />
           </section>
 
           <footer className={styles.footer}>

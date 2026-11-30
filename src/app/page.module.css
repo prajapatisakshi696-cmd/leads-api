@@ -281,6 +281,14 @@
   transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
+.endpointButton {
+  width: 100%;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
 .endpointCard:hover {
   transform: translateY(-2px);
   border-color: #cad9ce;
@@ -353,6 +361,167 @@
   font-size: 0;
 }
 
+.tryLabel {
+  display: block;
+  margin-top: 12px;
+  color: #527762;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.playground {
+  scroll-margin-top: 24px;
+  margin: 22px 0 46px;
+  padding: 26px;
+  border: 1px solid #dfe7df;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgb(31 65 48 / 7%);
+}
+
+.playgroundHeading,
+.responseHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.playgroundHeading h3 {
+  margin-top: 8px;
+  color: #21372a;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.closeButton {
+  padding: 8px 12px;
+  border: 1px solid #dfe6df;
+  border-radius: 999px;
+  background: #fff;
+  color: #52665a;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.playgroundForm {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  color: #485c4e;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #dfe6df;
+  border-radius: 9px;
+  outline: none;
+  background: #fbfcfa;
+  color: #263b2d;
+  font: 400 13px var(--font-geist-sans), sans-serif;
+}
+
+.field textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #79a58a;
+  box-shadow: 0 0 0 3px rgb(113 169 135 / 14%);
+}
+
+.field small {
+  color: #87958a;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.sendButton {
+  justify-self: start;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #193c30;
+  color: #f5f8f4;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.sendButton:hover:not(:disabled) {
+  background: #285543;
+}
+
+.sendButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.responsePanel {
+  margin-top: 22px;
+  overflow: hidden;
+  border: 1px solid #e1e8e1;
+  border-radius: 12px;
+  background: #f8faf7;
+}
+
+.responseHeading {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e1e8e1;
+}
+
+.responseHeading h4 {
+  color: #334b3b;
+  font-size: 12px;
+}
+
+.successStatus,
+.errorStatus {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.successStatus {
+  color: #36734a;
+}
+
+.errorStatus {
+  color: #a64b3f;
+}
+
+.responsePanel pre {
+  max-height: 360px;
+  overflow: auto;
+  padding: 15px;
+  color: #405348;
+  font: 11px/1.6 var(--font-geist-mono), monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .footer {
   display: flex;
   justify-content: space-between;
@@ -406,8 +575,16 @@
     grid-template-columns: 1fr;
   }
 
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
   .endpointCard {
     min-height: 0;
+  }
+
+  .playground {
+    padding: 19px;
   }
 
   .footer {
