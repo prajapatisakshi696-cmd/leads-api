@@ -24,50 +24,130 @@ export default function Home() {
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}>
                 <span className={styles.eyebrowDot} />
-                REAL ESTATE LEADS API
+                LEAD MANAGEMENT FOR GTA TEAMS
               </p>
               <h1 id="page-title">
-                Every enquiry,
+                Every enquiry.
                 <br />
-                ready for follow-up.
+                One next step.
               </h1>
               <p className={styles.intro}>
-                A secure REST API for capturing and managing real estate leads across the Greater
-                Toronto Area.
+                Bring website forms, social campaigns, calls, and referrals into one secure workflow
+                your team can act on.
               </p>
-              <div className={styles.tags} aria-label="API capabilities">
-                <span>REST</span>
-                <span>Supabase</span>
-                <span>Cursor pagination</span>
+              <div className={styles.heroActions}>
+                <a className={styles.primaryAction} href="#endpoints">
+                  Explore the API <span aria-hidden="true">→</span>
+                </a>
+                <a className={styles.secondaryAction} href="#workflow">
+                  See how it works
+                </a>
               </div>
             </div>
 
-            <aside className={styles.infoCard} aria-label="API authentication">
-              <div className={styles.cardIcon} aria-hidden="true">
+            <aside className={styles.infoCard} aria-label="Lead management workflow">
+              <div className={styles.previewHeader}>
+                <div>
+                  <p className={styles.cardLabel}>A SIMPLE, SECURE FLOW</p>
+                  <h2>From enquiry to follow-up.</h2>
+                </div>
+                <span className={styles.secureBadge}>
+                  <span aria-hidden="true" />
+                  API KEY
+                </span>
               </div>
-              <p className={styles.cardLabel}>READY WHEN YOU ARE</p>
-              <h2>Connect your workflow</h2>
-              <p className={styles.cardCopy}>
-                Every endpoint is protected. Include your API key with each request.
-              </p>
-              <div className={styles.headerExample}>
-                <span className={styles.headerKey}>x-api-key</span>
-                <span className={styles.headerValue}>your-api-key</span>
-                <span className={styles.copyLabel}>HEADER</span>
+              <div className={styles.flowList}>
+                <div className={styles.flowItem}>
+                  <span className={styles.flowNumber}>01</span>
+                  <div>
+                    <span className={styles.flowLabel}>CAPTURE</span>
+                    <code>POST /api/leads</code>
+                  </div>
+                  <span className={styles.flowArrow} aria-hidden="true">↗</span>
+                </div>
+                <div className={styles.flowItem}>
+                  <span className={styles.flowNumber}>02</span>
+                  <div>
+                    <span className={styles.flowLabel}>FIND &amp; FILTER</span>
+                    <code>GET /api/leads</code>
+                  </div>
+                  <span className={styles.flowArrow} aria-hidden="true">↗</span>
+                </div>
+                <div className={styles.flowItem}>
+                  <span className={styles.flowNumber}>03</span>
+                  <div>
+                    <span className={styles.flowLabel}>FOLLOW UP</span>
+                    <code>PATCH /api/leads/:id</code>
+                  </div>
+                  <span className={styles.flowArrow} aria-hidden="true">↗</span>
+                </div>
               </div>
-              <p className={styles.serverNote}>
-                Database connectivity is checked when an authenticated API request runs.
+              <p className={styles.cardFootnote}>
+                One API key protects every request. Supabase credentials stay server-side.
               </p>
             </aside>
+          </section>
+
+          <section className={styles.sourceSection} aria-labelledby="source-title">
+            <div className={styles.sourceIntro}>
+              <p className={styles.sectionKicker}>BUILT FOR THE WAY LEADS ARRIVE</p>
+              <h2 id="source-title">Different channels. One reliable pipeline.</h2>
+            </div>
+            <div className={styles.sourceList} aria-label="Supported lead sources">
+              <span><i className={styles.sourceMark} aria-hidden="true">W</i>Website</span>
+              <span><i className={styles.sourceMark} aria-hidden="true">IG</i>Instagram</span>
+              <span><i className={styles.sourceMark} aria-hidden="true">F</i>Facebook</span>
+              <span><i className={styles.sourceMark} aria-hidden="true">PH</i>Phone</span>
+              <span><i className={styles.sourceMark} aria-hidden="true">R</i>Referral</span>
+            </div>
+          </section>
+
+          <section className={styles.workflowSection} id="workflow" aria-labelledby="workflow-title">
+            <div className={styles.workflowHeading}>
+              <p className={styles.sectionKicker}>HOW IT WORKS</p>
+              <h2 id="workflow-title">A clear path from first contact to follow-up.</h2>
+            </div>
+            <div className={styles.workflowGrid}>
+              <article className={styles.workflowStep}>
+                <span className={styles.workflowNumber}>01</span>
+                <h3>Capture every enquiry</h3>
+                <p>
+                  Accept leads from any supported source, validate the details, and normalize
+                  Canadian phone numbers.
+                </p>
+                <code>POST /api/leads</code>
+              </article>
+              <article className={styles.workflowStep}>
+                <span className={styles.workflowNumber}>02</span>
+                <h3>Find the right lead</h3>
+                <p>
+                  Filter by source or status, then browse matching leads with stable cursor
+                  pagination.
+                </p>
+                <code>GET /api/leads</code>
+              </article>
+              <article className={styles.workflowStep}>
+                <span className={styles.workflowNumber}>03</span>
+                <h3>Keep follow-up moving</h3>
+                <p>
+                  Update a lead through valid status changes and add notes to keep its follow-up
+                  history together.
+                </p>
+                <code>PATCH /api/leads/:id</code>
+              </article>
+            </div>
           </section>
 
           <section className={styles.endpointSection} id="endpoints" aria-labelledby="endpoint-title">
             <div className={styles.sectionHeading}>
               <div>
-                <p className={styles.sectionKicker}>THE TOOLKIT</p>
-                <h2 id="endpoint-title">Four routes. One place for every lead.</h2>
+                <p className={styles.sectionKicker}>THE API TOOLKIT</p>
+                <h2 id="endpoint-title">Everything your team needs to stay on top.</h2>
+                <p className={styles.sectionDescription}>
+                  Four focused endpoints take a lead from first contact to final status.
+                </p>
               </div>
-              <p className={styles.basePath}>Base path <code>/api</code></p>
+              <p className={styles.basePath}>BASE PATH <code>/api</code></p>
             </div>
 
             <ApiPlayground />
